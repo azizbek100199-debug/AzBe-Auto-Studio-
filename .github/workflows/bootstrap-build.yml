@@ -25,6 +25,7 @@ jobs:
           NAME=$(grep '^name:' pubspec.yaml | awk '{print $2}')
           flutter create --platforms=android --project-name "$NAME" .
           flutter pub get
+          sed -i -E 's/(compileSdk(Version)?[ =]+)34/\136/' "${PUB_CACHE:-$HOME/.pub-cache}"/hosted/pub.dev/file_picker-*/android/build.gradle
           flutter build apk --debug
 
       - uses: actions/upload-artifact@v6
