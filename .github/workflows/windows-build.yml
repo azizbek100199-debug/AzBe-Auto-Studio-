@@ -1,0 +1,35 @@
+name: EXE yig'ish
+on: workflow_dispatch
+
+jobs:
+  exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: ZIP ochish
+        shell: bash
+        run: 7z x "$(find . -name '*.zip' | head -n 1)" -oextracted
+
+      - name: Inno Setup o'rnatish
+        run: choco install innosetup -y
+
+      - name: EXE yig'ish
+        shell: pwsh
+        run: |
+          $root = (Get-ChildItem extracted -Directory | Select-Object -First 1).FullName
+          Set-Location $root
+          pip install -r backend/requirements.txt -r desktop/requirements-desktop.txt pyinstaller
+          ./packaging/windows/build.ps1
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: AzBe-Windows
+          path: |
+            extracted/**/*.exe
+            !extracted/**/.venv*/**
+          if-no-files-found: error
