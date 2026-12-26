@@ -23,6 +23,7 @@ jobs:
           flutter create --platforms=android --org uz.azbe --project-name azbe_auto_studio .
           printf '\ndependencies {\n}\n' >> android/app/build.gradle.kts
           python3 ../../scripts/prepare_android_manifest.py
+          sed -i 's/1\.5\.1/1.8.0/g' ../../scripts/install_android_native_renderer.py
           python3 ../../scripts/install_android_native_renderer.py
           sed -i 's/cardTheme: CardTheme(/cardTheme: CardThemeData(/' lib/main.dart
           flutter pub get
