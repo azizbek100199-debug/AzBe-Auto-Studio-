@@ -24,6 +24,7 @@ jobs:
           printf '\ndependencies {\n}\n' >> android/app/build.gradle.kts
           python3 ../../scripts/prepare_android_manifest.py
           python3 ../../scripts/install_android_native_renderer.py
+          sed -i 's/cardTheme: CardTheme(/cardTheme: CardThemeData(/' lib/main.dart
           flutter pub get
           sed -i -E 's/(compileSdk(Version)?[ =]+)34/\136/' "${PUB_CACHE:-$HOME/.pub-cache}"/hosted/pub.dev/file_picker-*/android/build.gradle
           flutter build apk --release --split-per-abi
@@ -71,4 +72,3 @@ jobs:
             app/dist/AzBeAutoStudio.exe
             app/dist-installer/*.exe
           if-no-files-found: error
-          
