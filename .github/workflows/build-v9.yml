@@ -26,6 +26,7 @@ jobs:
           sed -i 's/1\.5\.1/1.9.0/g' ../../scripts/install_android_native_renderer.py
           python3 ../../scripts/install_android_native_renderer.py
           sed -i 's/cardTheme: CardTheme(/cardTheme: CardThemeData(/' lib/main.dart
+          sed -i 's/^\( *\)_sectionTitle(\(.*\)),$/\1SliverToBoxAdapter(child: _sectionTitle(\2)),/' lib/main.dart
           flutter pub get
           sed -i -E 's/(compileSdk(Version)?[ =]+)34/\136/' "${PUB_CACHE:-$HOME/.pub-cache}"/hosted/pub.dev/file_picker-*/android/build.gradle
           flutter build apk --release --split-per-abi
