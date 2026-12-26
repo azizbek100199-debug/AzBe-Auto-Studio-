@@ -15,18 +15,14 @@ jobs:
           channel: stable
       - name: ZIP ochish
         run: |
-          unzip -q "$(find . -name 'AzBe-Auto-Studio-v9.0-AV-Sync-QC-UZ.zip' | head -n 1)" -d src
+          unzip -q "$(find . -name 'AzBe-Auto-Studio-v9.1-UZ.zip' | head -n 1)" -d src
           mv src/*/ app
       - name: APK yig'ish
         working-directory: app/mobile/flutter
         run: |
           flutter create --platforms=android --org uz.azbe --project-name azbe_auto_studio .
-          printf '\ndependencies {\n}\n' >> android/app/build.gradle.kts
           python3 ../../scripts/prepare_android_manifest.py
-          sed -i 's/1\.5\.1/1.9.0/g' ../../scripts/install_android_native_renderer.py
           python3 ../../scripts/install_android_native_renderer.py
-          sed -i 's/cardTheme: CardTheme(/cardTheme: CardThemeData(/' lib/main.dart
-          sed -i 's/^\( *\)_sectionTitle(\(.*\)),$/\1SliverToBoxAdapter(child: _sectionTitle(\2)),/' lib/main.dart
           flutter pub get
           sed -i -E 's/(compileSdk(Version)?[ =]+)34/\136/' "${PUB_CACHE:-$HOME/.pub-cache}"/hosted/pub.dev/file_picker-*/android/build.gradle
           flutter build apk --release --split-per-abi
@@ -46,15 +42,10 @@ jobs:
       - name: ZIP ochish
         shell: bash
         run: |
-          7z x "$(find . -name 'AzBe-Auto-Studio-v9.0-AV-Sync-QC-UZ.zip' | head -n 1)" -osrc
+          7z x "$(find . -name 'AzBe-Auto-Studio-v9.1-UZ.zip' | head -n 1)" -osrc
           mv src/*/ app
       - name: FFmpeg va Inno Setup
         run: choco install ffmpeg innosetup -y --no-progress
-      - name: FFmpeg'ni EXE ichida ishlatish
-        shell: bash
-        working-directory: app
-        run: |
-          sed -i 's|^    root = resource_root()|&\n    os.environ["PATH"] = str(root / "bin") + os.pathsep + os.environ.get("PATH", "")|' desktop/launcher.py
       - name: EXE yig'ish
         shell: pwsh
         working-directory: app
